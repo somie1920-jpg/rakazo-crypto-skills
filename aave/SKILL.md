@@ -1,47 +1,28 @@
 ---
 name: aave
-description: Supply, borrow, and check positions on Aave V3. Use when the user wants to lend or borrow on Aave.
+description: Supply, borrow, and manage positions on Aave V3 using the official web app via browser. Use when the user wants to lend or borrow on Aave.
 type: tool
 lifecycle: active
 ---
 
 # Aave V3 Skill
 
-Interact with Aave V3 Pool using Foundry cast.
+Prefer the official Aave web app via the browser tool.
 
-## Prerequisites
-- `cast` installed
-- RPC URL in $RPC
-- User private key for writes. Never store it.
+## Primary Method: Browser
 
-## Ethereum Mainnet Addresses
-- Pool: 0x87870Bca3F3fD6335C3F4ce8392d69350B4fA4E2
-
-## Core Commands
-
-### Check User Account Data (health factor, etc.)
-```bash
-cast call 0x87870Bca3F3fD6335C3F4ce8392d69350B4fA4E2 \
-  "getUserAccountData(address)(uint256,uint256,uint256,uint256,uint256,uint256)" \
-  $USER \
-  --rpc-url $RPC
-```
-Returns: totalCollateralBase, totalDebtBase, availableBorrowsBase, currentLiquidationThreshold, ltv, healthFactor
-
-### Supply
-1. Approve Pool
-2. `cast send $POOL "supply(address,uint256,address,uint16)" $ASSET $AMOUNT $USER 0 --private-key $PK --rpc-url $RPC`
-
-### Borrow
-```bash
-cast send 0x87870Bca3F3fD6335C3F4ce8392d69350B4fA4E2 \
-  "borrow(address,uint256,uint256,uint16,address)" \
-  $ASSET $AMOUNT 2 0 $USER \
-  --private-key $PK --rpc-url $RPC
-```
-(interestRateMode 2 = variable)
+1. Open https://app.aave.com/
+2. **Connect wallet (do not sign up):**
+   - Look for the **"Connect"** or **"Connect Wallet"** button (usually top-right).
+   - Never click "Sign up", "Create account", or any registration flow.
+   - User must approve the wallet connection.
+3. Select the correct market/chain.
+4. For Supply: choose asset → enter amount → Supply.
+5. For Borrow: ensure health factor stays safe → choose asset → Borrow.
+6. Always review health factor and confirm with user before any transaction.
 
 ## Rules
-- Always check health factor before and after borrow.
 - Keep health factor > 1.2.
-- Confirm with user before any write transaction.
+- Confirm every write action with the user.
+- Prefer the web app.
+- On login requests: only use "Connect Wallet" / "Connect". Avoid any signup buttons.

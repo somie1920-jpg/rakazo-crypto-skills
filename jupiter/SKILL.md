@@ -1,35 +1,27 @@
 ---
 name: jupiter
-description: Swap tokens on Solana using Jupiter. Get a quote and transaction, then sign and execute. Use for Solana token swaps.
+description: Swap tokens on Solana using the Jupiter web app via browser. Use for Solana token swaps.
 type: tool
 lifecycle: active
 ---
 
 # Jupiter Swap Skill
 
-Swap any token on Solana via Jupiter aggregator.
+Prefer the official Jupiter web app via the browser tool.
 
-## Prerequisites
-- `curl` and Solana CLI or Node.js with @solana/web3.js
-- User wallet public key for quotes
-- User must sign the transaction. Never store private keys.
+## Primary Method: Browser
 
-## Workflow
-
-### 1. Get Quote + Unsigned Transaction
-```bash
-curl -s "https://api.jup.ag/swap/v2/order?inputMint=So11111111111111111111111111111111111111112&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=100000000&taker=$WALLET" | jq
-```
-
-### 2. Sign and Execute
-- Extract the `transaction` (base64) from the response.
-- Deserialize, sign with the user's keypair.
-- POST the signed transaction to `https://api.jup.ag/swap/v2/execute`.
-
-## Common Mints
-- SOL (wrapped): So11111111111111111111111111111111111111112
-- USDC: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+1. Open https://jup.ag/
+2. **Connect wallet (do not sign up):**
+   - Look for the **"Connect"** or **"Connect Wallet"** button.
+   - Never click "Sign up", "Create account", or any email/password registration.
+   - User must approve the Solana wallet connection (Phantom, etc.).
+3. Select input/output tokens and amount.
+4. Review quote, route, and slippage.
+5. Confirm with user, then click Swap and approve the transaction.
 
 ## Rules
-- Always show the quote (in/out amounts) to the user before signing.
-- Use slippage. Prefer the managed `/order` + `/execute` path unless custom instructions are needed.
+- Always show the quote to the user before confirming.
+- Never store private keys.
+- Prefer the web app.
+- On login requests: only use "Connect Wallet" / "Connect". Avoid any signup or account creation buttons.

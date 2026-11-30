@@ -1,40 +1,24 @@
 ---
 name: defillama
-description: Get DeFi TVL, yields, and protocol data from DefiLlama API. Use for research on protocols, chains, and yield opportunities.
+description: Look up DeFi TVL, yields, and protocol data on the DefiLlama website via browser. Use for DeFi research.
 type: tool
 lifecycle: active
 ---
 
 # DefiLlama Skill
 
-Query free public DefiLlama APIs. No key required.
+Prefer the DefiLlama website via the browser tool for research.
 
-## Base URLs
-- TVL: https://api.llama.fi
-- Yields: https://yields.llama.fi
+## Primary Method: Browser
 
-## Useful Commands
-
-### Top Protocols by TVL
-```bash
-curl -s "https://api.llama.fi/protocols" | jq 'sort_by(-.tvl) | .[0:10] | .[] | {name, tvl, chain: .chains[0]}'
-```
-
-### Specific Protocol
-```bash
-curl -s "https://api.llama.fi/protocol/aave" | jq '{name, tvl, chains: .chains}'
-```
-
-### Chain TVLs
-```bash
-curl -s "https://api.llama.fi/v2/chains" | jq 'sort_by(-.tvl) | .[0:10] | .[] | {name, tvl}'
-```
-
-### Yield Pools (filter example)
-```bash
-curl -s "https://yields.llama.fi/pools" | jq '.data | map(select(.chain == "Ethereum" and .tvlUsd > 1000000)) | sort_by(-.apy) | .[0:5] | .[] | {project, symbol, apy, tvlUsd}'
-```
+1. Open https://defillama.com/
+2. DefiLlama is public — no login is required for most data.
+3. If a login prompt appears, ignore it or close it. Do not create an account unless the user explicitly asks.
+4. Use the search or navigation to find protocols, chains, or yields.
+5. For yields: go to https://defillama.com/yields
+6. Extract the relevant numbers and cite DefiLlama.
 
 ## Rules
 - Always cite DefiLlama as the source.
-- Filter large responses with jq before showing to the user.
+- Prefer the website for interactive lookups.
+- Do not sign up or create accounts unless the user specifically requests it.
