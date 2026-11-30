@@ -1,43 +1,40 @@
 ---
 name: defillama
-description: Query DeFi analytics from DefiLlama: TVL, yields, stablecoins, protocol data, and prices. Use for research on DeFi protocols, yields, and market metrics.
+description: Get DeFi TVL, yields, and protocol data from DefiLlama API. Use for research on protocols, chains, and yield opportunities.
 type: tool
 lifecycle: active
 ---
 
-# DefiLlama Analytics Skill
+# DefiLlama Skill
 
-Free public API for DeFi data. No key required for basic endpoints.
+Query free public DefiLlama APIs. No key required.
 
 ## Base URLs
 - TVL: https://api.llama.fi
 - Yields: https://yields.llama.fi
-- Stablecoins: https://stablecoins.llama.fi
-- Prices: https://coins.llama.fi
 
-## Common Queries
+## Useful Commands
 
-### All Protocols TVL
+### Top Protocols by TVL
 ```bash
-curl -s "https://api.llama.fi/protocols" | jq '.[0:5]'
+curl -s "https://api.llama.fi/protocols" | jq 'sort_by(-.tvl) | .[0:10] | .[] | {name, tvl, chain: .chains[0]}'
 ```
 
 ### Specific Protocol
 ```bash
-curl -s "https://api.llama.fi/protocol/aave" | jq '.tvl'
+curl -s "https://api.llama.fi/protocol/aave" | jq '{name, tvl, chains: .chains}'
 ```
 
-### Yield Pools
+### Chain TVLs
 ```bash
-curl -s "https://yields.llama.fi/pools" | jq '.data[:5]'
+curl -s "https://api.llama.fi/v2/chains" | jq 'sort_by(-.tvl) | .[0:10] | .[] | {name, tvl}'
 ```
 
-### Chain TVL
+### Yield Pools (filter example)
 ```bash
-curl -s "https://api.llama.fi/v2/chains" | jq '.[0:10]'
+curl -s "https://yields.llama.fi/pools" | jq '.data | map(select(.chain == "Ethereum" and .tvlUsd > 1000000)) | sort_by(-.apy) | .[0:5] | .[] | {project, symbol, apy, tvlUsd}'
 ```
 
-## Tips
-- Filter large responses with jq.
-- For yields, look at apy, apyBase, tvlUsd, chain, project.
-- Cite DefiLlama as the source.
+## Rules
+- Always cite DefiLlama as the source.
+- Filter large responses with jq before showing to the user.

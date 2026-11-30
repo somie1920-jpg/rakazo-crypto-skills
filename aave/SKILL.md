@@ -1,44 +1,47 @@
 ---
 name: aave
-description: Interact with Aave V3 for supplying collateral, borrowing, repaying, and checking health factors on EVM chains. Use when the user wants to lend, borrow, or manage Aave positions.
+description: Supply, borrow, and check positions on Aave V3. Use when the user wants to lend or borrow on Aave.
 type: tool
 lifecycle: active
 ---
 
 # Aave V3 Skill
 
-Guide for Aave V3 lending and borrowing on Ethereum, Base, Arbitrum, and other supported chains.
+Interact with Aave V3 Pool using Foundry cast.
 
 ## Prerequisites
-- Foundry cast or a TypeScript client (viem/ethers).
-- RPC URL.
-- User wallet for transactions.
+- `cast` installed
+- RPC URL in $RPC
+- User private key for writes. Never store it.
 
-## Core Operations
+## Ethereum Mainnet Addresses
+- Pool: 0x87870Bca3F3fD6335C3F4ce8392d69350B4fA4E2
 
-### Supply Collateral
-1. Approve the Aave Pool to spend the token.
-2. Call `supply` on the Pool contract.
+## Core Commands
+
+### Check User Account Data (health factor, etc.)
+```bash
+cast call 0x87870Bca3F3fD6335C3F4ce8392d69350B4fA4E2 \
+  "getUserAccountData(address)(uint256,uint256,uint256,uint256,uint256,uint256)" \
+  $USER \
+  --rpc-url $RPC
+```
+Returns: totalCollateralBase, totalDebtBase, availableBorrowsBase, currentLiquidationThreshold, ltv, healthFactor
+
+### Supply
+1. Approve Pool
+2. `cast send $POOL "supply(address,uint256,address,uint16)" $ASSET $AMOUNT $USER 0 --private-key $PK --rpc-url $RPC`
 
 ### Borrow
-1. Ensure health factor remains > 1.2 (safe buffer).
-2. Call `borrow` with interestRateMode 2 (variable).
-
-### Check Position
-Use the PoolDataProvider or UI data provider to get user account data, health factor, and available borrows.
-
-Example (health factor via Pool):
 ```bash
-cast call <POOL_ADDRESS> "getUserAccountData(address)(uint256,uint256,uint256,uint256,uint256,uint256)" <USER> --rpc-url $RPC
+cast send 0x87870Bca3F3fD6335C3F4ce8392d69350B4fA4E2 \
+  "borrow(address,uint256,uint256,uint16,address)" \
+  $ASSET $AMOUNT 2 0 $USER \
+  --private-key $PK --rpc-url $RPC
 ```
+(interestRateMode 2 = variable)
 
-## Key Addresses (Ethereum)
-- Pool: 0x87870Bca3F3fD6335C3F4ce8392d69350B4fA4E2
-- PoolAddressesProvider: 0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e
-
-See references/aave-addresses.md for more chains.
-
-## Safety
-- Never borrow near the liquidation threshold.
-- Always check health factor before and after.
-- Prefer variable rate unless fixed is specifically needed.
+## Rules
+- Always check health factor before and after borrow.
+- Keep health factor > 1.2.
+- Confirm with user before any write transaction.

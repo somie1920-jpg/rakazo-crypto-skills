@@ -1,38 +1,35 @@
 ---
 name: jupiter
-description: Swap tokens on Solana using Jupiter aggregator. Get quotes and execute swaps via the Jupiter Swap API. Use for best-price Solana token swaps.
+description: Swap tokens on Solana using Jupiter. Get a quote and transaction, then sign and execute. Use for Solana token swaps.
 type: tool
 lifecycle: active
 ---
 
 # Jupiter Swap Skill
 
-Use Jupiter for aggregated swaps on Solana.
+Swap any token on Solana via Jupiter aggregator.
 
 ## Prerequisites
-- Solana CLI or @solana/web3.js available.
-- User wallet keypair for signing (never store it).
+- `curl` and Solana CLI or Node.js with @solana/web3.js
+- User wallet public key for quotes
+- User must sign the transaction. Never store private keys.
 
 ## Workflow
 
-### 1. Get Quote + Transaction
+### 1. Get Quote + Unsigned Transaction
 ```bash
-curl "https://api.jup.ag/swap/v2/order?inputMint=So11111111111111111111111111111111111111112&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=100000000&taker=<WALLET_ADDRESS>"
+curl -s "https://api.jup.ag/swap/v2/order?inputMint=So11111111111111111111111111111111111111112&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=100000000&taker=$WALLET" | jq
 ```
 
 ### 2. Sign and Execute
-- Deserialize the transaction.
-- Sign with the user's keypair.
-- POST to `/execute` with the signed transaction.
-
-### 3. Alternative: /build path
-Use `/build` if you need custom instructions or your own landing.
+- Extract the `transaction` (base64) from the response.
+- Deserialize, sign with the user's keypair.
+- POST the signed transaction to `https://api.jup.ag/swap/v2/execute`.
 
 ## Common Mints
-- SOL: So11111111111111111111111111111111111111112
+- SOL (wrapped): So11111111111111111111111111111111111111112
 - USDC: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
 
-## Notes
-- Quotes work without API key (rate limited).
-- For production use an API key from the Jupiter portal.
-- Always set slippage.
+## Rules
+- Always show the quote (in/out amounts) to the user before signing.
+- Use slippage. Prefer the managed `/order` + `/execute` path unless custom instructions are needed.

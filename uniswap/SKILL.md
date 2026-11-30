@@ -1,25 +1,22 @@
 ---
 name: uniswap
-description: Perform Uniswap V2/V3/V4 swaps, check quotes, manage liquidity, and interact with Uniswap pools on EVM chains. Use when the user wants to swap tokens, get quotes, or work with Uniswap liquidity.
+description: Swap tokens on Uniswap V2/V3. Get quotes with QuoterV2 and execute swaps with cast or scripts. Use when the user wants to swap tokens on Uniswap.
 type: tool
 lifecycle: active
 ---
 
 # Uniswap Skill
 
-Use this for token swaps and liquidity operations on Uniswap across EVM chains (Ethereum, Base, Arbitrum, etc.).
+Execute Uniswap swaps on EVM chains using Foundry cast.
 
 ## Prerequisites
-- Foundry (`cast`) installed, or Node.js with viem/ethers.
-- RPC URL for the target chain.
-- For writes: user provides private key or signs via wallet. Never store private keys.
+- `cast` installed (Foundry)
+- RPC URL in $RPC
+- User must provide private key or sign. Never store keys.
 
-## Core Workflows
+## Quick Swap Workflow (V3)
 
-### 1. Get a Quote
-Use Uniswap's Quoter or the trade API. Prefer the public API when available.
-
-For V3 QuoterV2 (example on Ethereum):
+### 1. Get Quote (example: 1 WETH → USDC on Ethereum)
 ```bash
 cast call 0x61fFE014bA17989E743c5F6cB21bF9697530B21e \
   "quoteExactInputSingle((address,address,uint256,uint24,uint160))(uint256,uint160,uint32,uint256)" \
@@ -31,20 +28,21 @@ cast call 0x61fFE014bA17989E743c5F6cB21bF9697530B21e \
   --rpc-url $RPC
 ```
 
-### 2. Execute a Swap (via cast or script)
-1. Approve token if needed (`cast send` approve).
-2. Call the SwapRouter exactInputSingle or exactInput.
-3. Always set amountOutMinimum with slippage tolerance.
+### 2. Approve (if needed)
+```bash
+cast send 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2 \
+  "approve(address,uint256)" \
+  0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45 \
+  1000000000000000000 \
+  --private-key $PK --rpc-url $RPC
+```
 
-See references/uniswap-addresses.md for common router and quoter addresses.
+### 3. Swap
+Use SwapRouter02 `exactInputSingle`. Always set amountOutMinimum (e.g. quote * 0.995 for 0.5% slippage) and deadline.
 
-### 3. Liquidity
-- Use NonfungiblePositionManager for V3 positions.
-- Query positions via the position NFT.
+See references/uniswap-addresses.md for router and quoter addresses per chain.
 
-## Safety
-- Always simulate with `cast call` or eth_call first.
-- Confirm slippage and deadline.
+## Rules
+- Always simulate with `cast call` first.
+- Confirm amounts and slippage with the user before sending.
 - Prefer official routers.
-
-See references/ for addresses and examples.
