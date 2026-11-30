@@ -7,18 +7,18 @@ lifecycle: active
 
 # DefiLlama Skill
 
-Prefer the DefiLlama website via the browser tool for research.
+Prefer the DefiLlama website via the browser tool. Follow the efficient-browser skill.
 
 ## Primary Method: Browser
 
-1. Open https://defillama.com/
-2. DefiLlama is public — no login is required for most data.
-3. If a login prompt appears, ignore it or close it. Do not create an account unless the user explicitly asks.
-4. Use the search or navigation to find protocols, chains, or yields.
-5. For yields: go to https://defillama.com/yields
-6. Extract the relevant numbers and cite DefiLlama.
+1. Go directly to the relevant page:
+   - Protocols / TVL: https://defillama.com/
+   - Yields: https://defillama.com/yields
+2. Snapshot and use search or filters.
+3. Login is rarely needed. Only log in or sign up if the user asks or the data requires it.
+4. Extract numbers and cite DefiLlama.
 
 ## Rules
-- Always cite DefiLlama as the source.
-- Prefer the website for interactive lookups.
-- Do not sign up or create accounts unless the user specifically requests it.
+- Always cite DefiLlama.
+- Prefer the website.
+- Follow efficient-browser practices (go direct, snapshot first).

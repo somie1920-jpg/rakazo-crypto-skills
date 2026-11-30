@@ -7,21 +7,22 @@ lifecycle: active
 
 # Jupiter Swap Skill
 
-Prefer the official Jupiter web app via the browser tool.
+Prefer the official Jupiter web app via the browser tool. Follow the efficient-browser skill.
 
 ## Primary Method: Browser
 
-1. Open https://jup.ag/
-2. **Connect wallet (do not sign up):**
-   - Look for the **"Connect"** or **"Connect Wallet"** button.
-   - Never click "Sign up", "Create account", or any email/password registration.
-   - User must approve the Solana wallet connection (Phantom, etc.).
-3. Select input/output tokens and amount.
-4. Review quote, route, and slippage.
-5. Confirm with user, then click Swap and approve the transaction.
+1. Go directly to https://jup.ag/
+2. Snapshot. Handle modals.
+3. **Connect wallet if needed:**
+   - Look for “Connect” or “Connect Wallet”.
+   - User says “login” → Connect Wallet. Signup only if required or requested.
+4. Select tokens and amount.
+5. Snapshot to read the quote and route.
+6. Show the quote to the user and wait for confirmation.
+7. Click Swap and let the user approve in their Solana wallet.
 
 ## Rules
-- Always show the quote to the user before confirming.
+- Always show the quote before confirming.
 - Never store private keys.
 - Prefer the web app.
-- On login requests: only use "Connect Wallet" / "Connect". Avoid any signup or account creation buttons.
+- Follow efficient-browser practices.
