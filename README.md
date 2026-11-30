@@ -1,2 +1,11 @@
-# rakazo-crypto-skills
-Rakazo-compatible crypto skills (SKILL.md + references format) converted for installation
+# Rakazo Crypto Skills
+
+Converted skills for Rakazo. Each folder has SKILL.md + references/.
+
+## Skills
+- evm-swiss-knife
+- query-address-info
+- onchain-pay
+- solana-dev
+
+Install via Skills → From GitHub in Rakazo.
